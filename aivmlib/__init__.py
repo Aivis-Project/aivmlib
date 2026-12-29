@@ -4,7 +4,6 @@ import uuid
 from typing import BinaryIO
 
 import onnx
-import onnx.onnx_pb
 from google.protobuf.message import DecodeError
 from pydantic import ValidationError
 
