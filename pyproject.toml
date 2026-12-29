@@ -69,6 +69,8 @@ line-length = 120
 indent-width = 4
 # Python 3.10 を利用する
 target-version = "py310"
+# Markdown 内のコードブロックを意図せず整形しないよう除外する
+extend-exclude = ["*.md"]
 
 [tool.ruff.lint]
 # flake8, pycodestyle, pyupgrade, isort, Ruff 固有のルールを使う
