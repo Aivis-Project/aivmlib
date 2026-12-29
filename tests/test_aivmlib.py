@@ -18,13 +18,13 @@ from aivmlib.schemas.style_bert_vits2 import StyleBertVITS2HyperParameters
 
 def _build_minimal_safetensors_bytes(tensor_values: tuple[float, ...] = (1.0, -2.5, 3.25)) -> tuple[bytes, bytes]:
     """
-    テスト用の最小 Safetensors バイナリとテンソル本体バイト列を生成する。
+    テスト用の最小 Safetensors バイナリとテンソルデータのバイト列を生成する。
 
     Args:
         tensor_values (tuple[float, ...]): 格納する float32 値のタプル
 
     Returns:
-        tuple[bytes, bytes]: (有効な Safetensors バイト列, テンソル本体バイト列)
+        tuple[bytes, bytes]: (有効な Safetensors バイト列, テンソルデータのバイト列)
     """
 
     tensor_bytes = struct.pack(f'<{len(tensor_values)}f', *tensor_values)
@@ -41,13 +41,13 @@ def _build_minimal_safetensors_bytes(tensor_values: tuple[float, ...] = (1.0, -2
 
 def _extract_safetensors_tensor_body(safetensors_bytes: bytes) -> bytes:
     """
-    Safetensors バイト列からヘッダ以降のテンソル本体バイト列だけを取り出す。
+    Safetensors バイト列からヘッダ以降のテンソルデータのバイト列だけを取り出す。
 
     Args:
         safetensors_bytes (bytes): Safetensors バイト列
 
     Returns:
-        bytes: ヘッダ直後から末尾までのテンソル本体バイト列
+        bytes: ヘッダ直後から末尾までのテンソルデータのバイト列
     """
 
     header_size = struct.unpack('<Q', safetensors_bytes[:8])[0]
@@ -303,7 +303,7 @@ def test_update_aivm_metadata_syncs_speakers_styles_and_languages() -> None:
 
 def test_repeated_overwrites_preserve_tensor_bytes_and_avoid_duplicate_onnx_props() -> None:
     """
-    AIVM / AIVMX へ2回連続でメタデータを上書きしても、テンソル本体が変化せず ONNX メタデータキーも重複しないことを確認する。
+    AIVM / AIVMX へ2回連続でメタデータを上書きしても、テンソルデータが変化せず ONNX メタデータキーも重複しないことを確認する。
     """
 
     hp_bytes = json.dumps(_sample_hyper_parameters_dict(extra_fields=True)).encode('utf-8')

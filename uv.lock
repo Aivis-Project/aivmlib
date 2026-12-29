@@ -11,7 +11,7 @@ resolution-markers = [
 
 [[package]]
 name = "aivmlib"
-version = "1.2.2"
+version = "1.2.3"
 source = { editable = "." }
 dependencies = [
     { name = "onnx", version = "1.23.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
