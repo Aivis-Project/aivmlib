@@ -4,7 +4,7 @@ version = "1.2.3"
 description = "Aivis Voice Model File (.aivm/.aivmx) Utility Library"
 readme = "Readme.md"
 license = "MIT"
-license-files = ["LICENSE"]
+license-files = ["License.txt"]
 requires-python = ">=3.10"
 authors = [
     { name = "Aivis Project", email = "contact@aivis-project.com" },

@@ -209,7 +209,7 @@ $ aivmlib show-metadata ./output.aivmx
 
 ## License
 
-[MIT License](LICENSE)
+[MIT License](License.txt)
 
 <br>
 
