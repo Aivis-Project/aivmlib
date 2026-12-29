@@ -148,6 +148,7 @@ cython_debug/
 .python-version
 build/
 dist/
+*.egg-info/
 
 *.aivm
 *.aivmx
