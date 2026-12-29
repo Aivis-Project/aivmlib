@@ -1,33 +1,66 @@
-[tool.poetry]
+[project]
 name = "aivmlib"
 version = "1.2.2"
 description = "Aivis Voice Model File (.aivm/.aivmx) Utility Library"
 readme = "Readme.md"
 license = "MIT"
-authors = ["Aivis Project <contact@aivis-project.com>"]
-homepage = "https://github.com/Aivis-Project/aivmlib"
-repository = "https://github.com/Aivis-Project/aivmlib"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [
+    { name = "Aivis Project", email = "contact@aivis-project.com" },
+]
+keywords = ["aivis-project", "aivm", "aivmx", "text-to-speech", "tts", "safetensors", "onnx"]
+classifiers = [
+    "Operating System :: POSIX",
+    "Operating System :: Unix",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Intended Audience :: Developers",
+]
+dependencies = [
+    "onnx>=1.17.0",
+    "pydantic>=2.4.0",
+    "typer>=0.12.1",
+]
 
-[tool.poetry.dependencies]
-python = ">=3.10,<4.0"
-onnx = ">=1.17.0"
-pydantic = ">=2.4.0"
-typer = ">=0.12.1"
+[dependency-groups]
+dev = [
+    "pyright>=1.1.407",
+    "pytest>=9.1.1",
+    "ruff>=0.11.4",
+    "taskipy>=1.14.1",
+]
 
-[tool.poetry.group.dev.dependencies]
-ruff = ">=0.11.4"
-taskipy = ">=1.14.1"
+[project.urls]
+Homepage = "https://github.com/Aivis-Project/aivmlib"
+Source = "https://github.com/Aivis-Project/aivmlib"
 
-[tool.poetry.scripts]
+[project.scripts]
 aivmlib = "aivmlib.__main__:app"
 
 [tool.taskipy.tasks]
-lint = "ruff check --fix ."
+lint = "ruff check --fix . ; pyright"
 format = "ruff format ."
+typecheck = "pyright"
+test = "pytest"
 
 [build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+# ルートにパッケージがあるため module-root を空にする
+module-root = ""
 
 [tool.ruff]
 # 1行の長さを最大120文字に設定
@@ -57,3 +90,29 @@ lines-after-imports = 2
 quote-style = "single"
 # インデントにはスペースを使う
 indent-style = "space"
+
+[tool.pyright]
+# 型チェック対象の Python バージョンを指定
+pythonVersion = "3.10"
+typeCheckingMode = "strict"
+pythonPlatform = "All"
+# インクルードするパッケージパス
+include = [
+    "aivmlib",
+    "tests",
+]
+# 除外するパス
+exclude = [
+    "**/__pycache__",
+    "**/.venv",
+]
+# Pyright/Pylance の型チェックのうち、いくつかのエラー報告を抑制する
+reportConstantRedefinition = "none"
+reportDeprecated = "warning"
+reportMissingTypeStubs = "none"
+reportPrivateImportUsage = "none"
+reportUnnecessaryComparison = "none"
+reportUnknownArgumentType = "none"
+reportUnknownMemberType = "none"
+reportUnknownVariableType = "none"
+reportUnusedFunction = "none"

@@ -27,11 +27,11 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install Poetry
-        run: pip install poetry
+      - name: Install uv
+        run: pip install uv
 
       - name: Build wheel and sdist
-        run: poetry build
+        run: uv build
 
       - name: Publish to PyPI
         if: ${{ github.event.inputs.publish_pypi == 'true' || github.event_name == 'push' }}
