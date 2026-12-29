@@ -1,6 +1,6 @@
 [project]
 name = "aivmlib"
-version = "1.2.2"
+version = "1.2.3"
 description = "Aivis Voice Model File (.aivm/.aivmx) Utility Library"
 readme = "Readme.md"
 license = "MIT"
