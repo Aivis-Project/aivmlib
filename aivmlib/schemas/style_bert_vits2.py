@@ -6,6 +6,8 @@ from pydantic import BaseModel, ConfigDict
 
 
 class StyleBertVITS2HyperParametersTrain(BaseModel):
+    model_config = ConfigDict(extra='allow')
+
     log_interval: int = 200
     eval_interval: int = 1000
     seed: int = 42
@@ -33,6 +35,8 @@ class StyleBertVITS2HyperParametersTrain(BaseModel):
 
 
 class StyleBertVITS2HyperParametersData(BaseModel):
+    model_config = ConfigDict(extra='allow')
+
     use_jp_extra: bool = True
     training_files: str = 'Data/Dummy/train.list'
     validation_files: str = 'Data/Dummy/val.list'
@@ -57,6 +61,8 @@ class StyleBertVITS2HyperParametersData(BaseModel):
 
 
 class StyleBertVITS2HyperParametersModelSLM(BaseModel):
+    model_config = ConfigDict(extra='allow')
+
     model: str = './slm/wavlm-base-plus'
     sr: int = 16000
     hidden: int = 768
@@ -65,6 +71,8 @@ class StyleBertVITS2HyperParametersModelSLM(BaseModel):
 
 
 class StyleBertVITS2HyperParametersModel(BaseModel):
+    model_config = ConfigDict(extra='allow')
+
     use_spk_conditioned_encoder: bool = True
     use_noise_scaled_mas: bool = True
     use_mel_posterior_encoder: bool = False
@@ -90,6 +98,7 @@ class StyleBertVITS2HyperParametersModel(BaseModel):
     n_layers_q: int = 3
     use_spectral_norm: bool = False
     gin_channels: int = 512
+    use_cumulative_duration_rounding: bool = False
     slm: StyleBertVITS2HyperParametersModelSLM = StyleBertVITS2HyperParametersModelSLM()
 
 
@@ -100,5 +109,5 @@ class StyleBertVITS2HyperParameters(BaseModel):
     data: StyleBertVITS2HyperParametersData = StyleBertVITS2HyperParametersData()
     model: StyleBertVITS2HyperParametersModel = StyleBertVITS2HyperParametersModel()
 
-    # model_ 以下を Pydantic の保護対象から除外する
-    model_config = ConfigDict(protected_namespaces=())
+    # model_ 以下を Pydantic の保護対象から除外し、未知の追加フィールドはそのまま保持する
+    model_config = ConfigDict(protected_namespaces=(), extra='allow')
