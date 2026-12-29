@@ -345,6 +345,7 @@ JSON フォーマットの都合上、画像や音声データは Base64 エン�
 > 今後のバージョン更新や追加のモデルアーキテクチャのサポートにより、AIVM マニフェストや AIVM / AIVMX ファイルフォーマット自体に新しいメタデータが追加されることも十分考えられる。  
 > 現在有効な AIVM マニフェストバージョンは `1.0` のみ。
 
+<!-- 以下は行数を圧縮する観点から、意図的に本体コードよりも空行を削減している -->
 ```python
 class ModelArchitecture(StrEnum):
     StyleBertVITS2 = 'Style-Bert-VITS2'  # 対応言語: "ja", "en-US", "zh-CN"
@@ -355,7 +356,7 @@ class ModelFormat(StrEnum):
     ONNX = 'ONNX'
 
 class AivmManifest(BaseModel):
-    """ AIVM マニフェストのスキーマ """
+    """AIVM マニフェストのスキーマ"""
     # AIVM マニフェストのバージョン (ex: 1.0)
     # 現在は 1.0 のみサポート
     manifest_version: Literal['1.0']
@@ -384,12 +385,17 @@ class AivmManifest(BaseModel):
     # 音声合成モデルを一意に識別する UUID
     uuid: UUID
     # 音声合成モデルのバージョン (SemVer 2.0 準拠 / ex: 1.0.0)
-    version: Annotated[str, StringConstraints(pattern=r'^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$')]
+    version: Annotated[
+        str,
+        StringConstraints(
+            pattern=r'^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$'
+        ),
+    ]
     # 音声合成モデルの話者情報 (最低 1 人以上の話者が必要)
     speakers: list[AivmManifestSpeaker]
 
 class AivmManifestSpeaker(BaseModel):
-    """ AIVM マニフェストの話者情報 """
+    """AIVM マニフェストの話者情報"""
     # 話者の名前 (最大 80 文字)
     # 音声合成モデル内の話者が 1 名の場合は音声合成モデル名と同じ値を設定すべき
     name: Annotated[str, StringConstraints(min_length=1, max_length=80)]
@@ -398,7 +404,14 @@ class AivmManifestSpeaker(BaseModel):
     icon: Annotated[str, StringConstraints(pattern=r'^data:image/(jpeg|png);base64,[A-Za-z0-9+/=]+$')]
     # 話者の対応言語のリスト (BCP 47 言語タグ)
     # 例: 日本語: "ja", アメリカ英語: "en-US", 標準中国語: "zh-CN"
-    supported_languages: list[Annotated[str, StringConstraints(pattern=r'^[a-z]{2,3}(?:-[A-Z]{4})?(?:-(?:[A-Z]{2}|\d{3}))?(?:-(?:[A-Za-z0-9]{5,8}|\d[A-Za-z0-9]{3}))*(?:-[A-Za-z](?:-[A-Za-z0-9]{2,8})+)*(?:-x(?:-[A-Za-z0-9]{1,8})+)?$')]]
+    supported_languages: list[
+        Annotated[
+            str,
+            StringConstraints(
+                pattern=r'^[a-z]{2,3}(?:-[A-Z]{4})?(?:-(?:[A-Z]{2}|\d{3}))?(?:-(?:[A-Za-z0-9]{5,8}|\d[A-Za-z0-9]{3}))*(?:-[A-Za-z](?:-[A-Za-z0-9]{2,8})+)*(?:-x(?:-[A-Za-z0-9]{1,8})+)?$'
+            ),
+        ]
+    ]
     # 話者を一意に識別する UUID
     uuid: UUID
     # 話者のローカル ID (この音声合成モデル内で話者を識別するための一意なローカル ID で、uuid とは異なる)
@@ -407,7 +420,7 @@ class AivmManifestSpeaker(BaseModel):
     styles: list[AivmManifestSpeakerStyle]
 
 class AivmManifestSpeakerStyle(BaseModel):
-    """ AIVM マニフェストの話者スタイル情報 """
+    """AIVM マニフェストの話者スタイル情報"""
     # スタイルの名前 (最大 20 文字)
     name: Annotated[str, StringConstraints(min_length=1, max_length=20)]
     # スタイルのアイコン画像 (Data URL, 省略可能)
@@ -420,7 +433,7 @@ class AivmManifestSpeakerStyle(BaseModel):
     voice_samples: list[AivmManifestVoiceSample] = []
 
 class AivmManifestVoiceSample(BaseModel):
-    """ AIVM マニフェストのボイスサンプル情報 """
+    """AIVM マニフェストのボイスサンプル情報"""
     # ボイスサンプルの音声ファイル (Data URL)
     # 音声ファイル形式は WAV (audio/wav, Codec: PCM 16bit)・M4A (audio/mp4, Codec: AAC-LC) のいずれか (M4A を推奨)
     audio: Annotated[str, StringConstraints(pattern=r'^data:audio/(wav|mp4);base64,[A-Za-z0-9+/=]+$')]
