@@ -23,4 +23,5 @@
         "reportUnknownVariableType": "none",
         "reportUnusedFunction": "none",
     },
+    "python-envs.defaultEnvManager": "ms-python.python:system",
 }
